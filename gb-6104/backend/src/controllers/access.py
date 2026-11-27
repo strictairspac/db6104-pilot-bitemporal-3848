@@ -33,3 +33,19 @@ def require_role(role):
 
 operator = require_role(Role.OPERATOR)
 reviewer = require_role(Role.REVIEWER)
+
+
+def require_any_role(*roles):
+    allowed = set(roles)
+
+    def authorize(user=Depends(identity)):
+        if user["role"] not in allowed:
+            raise HTTPException(403, "当前账号没有此操作权限")
+        return user
+
+    return authorize
+
+
+# Receipt reconciliation is an accounting action; data operators and reviewers
+# may process bank receipts, while viewers remain read-only.
+accounting_writer = require_any_role(Role.OPERATOR, Role.REVIEWER)

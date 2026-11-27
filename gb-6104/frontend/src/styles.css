@@ -98,6 +98,16 @@ td a[aria-current=true] { font-weight: 750; }
 .evidence select { width: fit-content; max-width: 100%; }
 .signature { border-left: .2rem solid var(--accent); padding-left: .85rem; }
 .signature p { margin: .35rem 0; overflow-wrap: anywhere; }
+.receipt-panel { display: block; }
+.section-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.section-title-row h2 { margin: 0; }
+.reconciliation-summary { font-weight: 700; }
+.reconciliation-summary[data-settled="true"] { color: var(--accent); }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .85rem; margin: .8rem 0; }
+.receipt-state { font-weight: 700; white-space: nowrap; }
+.receipt-state-settled { color: var(--accent); }
+.receipt-state-reopened, .receipt-state-content_conflict, .receipt-state-rejected { color: var(--signal); }
+.receipt-state-held, .receipt-state-pending_reversal { color: #8a6100; }
 @media (max-width: 1050px) {
   .shell { grid-template-columns: minmax(10rem, 15rem) minmax(0, 1fr); }
   .split { grid-template-columns: 1fr; }

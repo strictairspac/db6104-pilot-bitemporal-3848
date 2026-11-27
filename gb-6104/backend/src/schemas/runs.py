@@ -1,3 +1,5 @@
+from typing import Any
+
 from pydantic import BaseModel, Field
 from src.constants.job_state import JobState
 
@@ -18,3 +20,5 @@ class RunEntry(BaseModel):
     result: dict | None
     failure: str | None
     digest: str | None
+    reconciliation: dict[str, Any] | None = None
+    receipts: list[dict[str, Any]] | None = None

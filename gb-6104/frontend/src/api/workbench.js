@@ -10,6 +10,9 @@ export const api = {
   enqueue: (id, data) => request(`/cases/${id}/runs`, {method: "POST", data}),
   review: id => request(`/runs/${id}/review`),
   submitReview: (id, data) => request(`/runs/${id}/review`, {method: "POST", data}),
+  reconciliation: id => request(`/runs/${id}/reconciliation`),
+  receipts: id => request(`/runs/${id}/receipts`),
+  submitReceipt: (id, data) => request(`/runs/${id}/receipts`, {method: "POST", data}),
   export: id => request(`/runs/${id}/export`, {raw: true}),
   audit: () => request("/audit", {signal: AbortSignal.timeout(5000)}),
 };

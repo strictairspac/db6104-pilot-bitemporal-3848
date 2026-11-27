@@ -41,6 +41,16 @@ docker compose up -d --build --wait
 
 选用「LC-PILOT-1109」对应的演示资料，保存一份复演资料，再以默认参数 23 提交。worker 保存结果摘要、业务明细和 SHA-256。复核员登录后在「港务调账单」签署。
 
+## 回单对账
+
+签署后可在「港务调账单」或新增的「回单核销」页按航次登记银行回单：
+
+- `POST /runs/{run_id}/receipts`：登记付款或冲销回单；兼容 `POST /receipts`、`/batches/{批次号}/receipts` 与 `Idempotency-Key` 请求头。
+- `GET /runs/{run_id}/reconciliation`：查看各应调航次的应补、实付、余额、待配对冲销和结清状态；`GET /runs/{run_id}` 与导出证据也内嵌该结果。
+- `GET /receipts/{receipt_no}`：查询回单受理结果。
+
+`净差（分）`为空的暂缓航次，其回单状态为 `held/挂起`，不写发生额；其他航次支持分次付款。冲销早于对应付款时状态为 `pending_reversal/冲销留存`，暂不显示结清，待 `payment_no` 指向的付款到达后成对入账。同号同内容重试只回放原受理结果，不新增账目；同号改内容返回 409 `content_conflict/退回`。应调航次的实付净额与应补金额全部精确相等时批次才 `settled/结清`；结清后有效冲销会把航次转为 `reopened/重新挂账`，但原 `reviews` 签核凭据不变。
+
 ## 开发说明
 
 | 部分 | 实现 |

@@ -3,6 +3,7 @@ import { errorText, field } from "../components/common/fields.js";
 import { empty, pageHeading, section } from "../components/common/panel.js";
 import { resultTable } from "../components/common/table.js";
 import { submit } from "../hooks/submit.js";
+import { receiptSection } from "../components/common/receipts.js";
 import { el } from "../utils/dom.js";
 import { cell, download, time } from "../utils/format.js";
 
@@ -53,5 +54,6 @@ export async function evidencePage(config, user, route) {
     el("dl", {class: "metrics"}, Object.entries(run.result.metrics).map(([label, value]) =>
       el("div", {}, el("dt", {}, label), el("dd", {}, cell(value))))),
     section("业务结果明细", run.result.rows.length ? resultTable(run.result.rows) : empty("此批次无明细。")),
+    receiptSection(run, user),
     section("复核签署", signing));
 }
